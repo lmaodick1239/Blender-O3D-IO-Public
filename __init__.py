@@ -24,7 +24,7 @@
 bl_info = {
     "name": "Import OMSI map/cfg/sco/o3d files",
     "author": "Adam/Thomas Mathieson",
-    "version": (1, 3, 6),
+    "version": (1, 3, 7),
     "blender": (4, 2, 0),
     "location": "File > Import-Export",
     "description": "Import OMSI model .map, .cfg, .sco, and .o3d files along with their meshes, UVs, and materials",
@@ -35,9 +35,9 @@ bl_info = {
     "category": "Import-Export"
 }
 
-ADDON_VERSION = (1, 3, 6)
+ADDON_VERSION = (1, 3, 7)
 
-from .o3d_io import io_o3d_import, io_o3d_export, io_omsi_tile, io_omsi_map_panel, omsi_character_panel
+from .o3d_io import io_o3d_import, io_o3d_export, io_omsi_tile, io_omsi_map_panel, omsi_character_panel, omsi_cabin_panel
 import bpy
 from mathutils import Matrix
 
@@ -371,6 +371,7 @@ def register():
 
     io_omsi_map_panel.register()
     omsi_character_panel.register()
+    omsi_cabin_panel.register()
 
     bpy.types.TOPBAR_MT_file_import.append(menu_func_import)
     bpy.types.TOPBAR_MT_file_export.append(menu_func_export)
@@ -378,6 +379,7 @@ def register():
 
 
 def unregister():
+    omsi_cabin_panel.unregister()
     omsi_character_panel.unregister()
     io_omsi_map_panel.unregister()
     all_classes = classes[:]

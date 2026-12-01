@@ -86,6 +86,17 @@ The script reads `blender_manifest.toml`, filters out tests/docs/temporary files
 - Missing textures keep their own unloaded image reference with the original path for relinking — they never silently fall back to some other texture.
 - CFG material settings are matched by texture path and material index.
 
+## Editing passenger cabins and paths
+
+In the 3D Viewport, press `N` and open **OMSI > Passenger Cabin & Paths**.
+
+- Use **Import Cabin** or **Import Paths** to open a vehicle CFG, or **New Cabin** or **New Paths** to start from scratch. Each file has its own collection and can be edited and exported without a matching file.
+- **Add OMSI Record** creates markers at the 3D cursor for records with coordinates. Move markers to edit coordinates. Passenger seats and standing positions have facing arrows; rotate a marker around Z to change its heading. Edit seat height and other record fields in the sidebar.
+- To connect path points, select two from the same collection and click **Connect One-Way** or **Connect Both Ways**. For a one-way link, the active (last-selected) point is the destination. The link follows the points as you move them.
+- For a cabin entry, exit, or another record with a path reference, enter the zero-based **Path Point Number**. To copy it from a path layout, select a path point, then Shift-select the cabin record and click **Copy Selected Point Number**. This does not link the files.
+- Use **Remove Record** rather than Blender's Delete key. Removing a path point also removes its incident links and renumbers later points. The confirmation shows what will change; references in separate cabin files are not updated.
+- Select a layout collection or its markers and click **Export Selected Layout**. Markers duplicated with **Shift+D** become new records at the end of the exported CFG without being renumbered in Blender. Unchanged CFGs export byte for byte, even after saving and reopening the `.blend` without the original CFGs. The panel does not update the vehicle configuration that references these files.
+
 ## Converting MMD characters to OMSI
 
 Open the 3D View sidebar (`N`) and choose **OMSI > OMSI Character Tools**. These tools don't need `mmd_tools`; import your MMD mesh and armature first with whatever importer you prefer.
